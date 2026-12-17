@@ -9,6 +9,10 @@ export default defineConfig({
       resolveDepSubpath: true,
     },
     dts: true,
+    entry: {
+      index: "src/index.ts",
+      "json/index": "src/json/index.ts",
+    },
     exports: true,
     sourcemap: true,
   },
