@@ -25,13 +25,14 @@
   },
   "scripts": {
     "build": "vp pack",
-    "dev": "vp pack --watch",
-    "test": "vp test",
     "check": "vp check",
+    "dev": "vp pack --watch",
+    "prepare": "vp config",
     "prepublishOnly": "vp run build",
-    "prepare": "vp config"
+    "test": "vp test"
   },
   "devDependencies": {
+    "@nuomi1/config": "^0.0.3",
     "@types/node": "^26.6.5",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",

@@ -1,26 +1,18 @@
+import { fmt, lint } from "@nuomi1/config";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  fmt,
+  lint,
+  pack: {
+    deps: {
+      resolveDepSubpath: true,
+    },
+    dts: true,
+    exports: true,
+    sourcemap: true,
+  },
   staged: {
     "*": "vp check --fix",
   },
-  pack: {
-    deps: {
-      // tsdown <0.23 compatibility: resolve external dependency subpaths.
-      // Remove to preserve subpath imports as written (the new default).
-      // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-      resolveDepSubpath: true,
-    },
-    dts: {
-      generator: "tsrs",
-    },
-    exports: true,
-  },
-  lint: {
-    options: {
-      typeAware: true,
-      typeCheck: true,
-    },
-  },
-  fmt: {},
 });
