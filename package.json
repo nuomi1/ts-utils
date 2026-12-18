@@ -27,6 +27,7 @@
     ".": "./dist/index.mjs",
     "./crypto": "./dist/crypto/index.mjs",
     "./json": "./dist/json/index.mjs",
+    "./object": "./dist/object/index.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {

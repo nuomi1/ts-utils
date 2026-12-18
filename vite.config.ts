@@ -13,6 +13,7 @@ export default defineConfig({
       "crypto/index": "src/crypto/index.ts",
       index: "src/index.ts",
       "json/index": "src/json/index.ts",
+      "object/index": "src/object/index.ts",
     },
     exports: true,
     sourcemap: true,
