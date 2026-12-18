@@ -10,6 +10,7 @@ export default defineConfig({
     },
     dts: true,
     entry: {
+      "crypto/index": "src/crypto/index.ts",
       index: "src/index.ts",
       "json/index": "src/json/index.ts",
     },

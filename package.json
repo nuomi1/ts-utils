@@ -25,6 +25,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.mjs",
+    "./crypto": "./dist/crypto/index.mjs",
     "./json": "./dist/json/index.mjs",
     "./package.json": "./package.json"
   },
