@@ -5,6 +5,7 @@
     "": {
       "name": "@nuomi1/utils",
       "devDependencies": {
+        "@notionhq/client": "^5.35.2",
         "@nuomi1/config": "^0.0.3",
         "@types/bun": "^1.4.5",
         "canonical-json": "^0.4.0",
@@ -13,11 +14,13 @@
         "zod": "^4.6.7",
       },
       "peerDependencies": {
+        "@notionhq/client": "*",
         "canonical-json": "*",
         "typescript": "^7.0.2",
         "zod": "*",
       },
       "optionalPeers": [
+        "@notionhq/client",
         "canonical-json",
         "zod",
       ],
@@ -40,6 +43,8 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
+
+    "@notionhq/client": ["@notionhq/client@5.35.2", "", {}, "sha512-XMAfUEN6u7f2do0cGiychw7Eo5N883Gr8rpnegBIiuORvQV27O9Rm2Y3T0sv7g/qVZd6V1jWD9QDqgcLZqaMZw=="],
 
     "@nuomi1/config": ["@nuomi1/config@0.0.3", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-tRfC4Yn92hBq5WZsRoNofFebZfuTAncbK18ExFOx7Kb8tn64n3QXcsBURhnsZ585T0l/uFtzjsICFuXM6BRtpA=="],
 
