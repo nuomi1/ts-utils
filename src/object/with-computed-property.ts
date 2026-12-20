@@ -7,12 +7,18 @@ export function withComputedProperty<T extends object, K extends PropertyKey, V>
   key: K,
   get: (input: T) => V,
 ): T & { readonly [P in K]: V } {
-  // defineProperty cannot be expressed in the return type, so cast to the constructed shape
-  const output = { ...input } as T & { readonly [P in K]: V };
-
-  Object.defineProperty(output, key, {
-    get: () => get(output),
-  });
+  const output: T = { ...input };
+  defineComputedProperty(output, key, get);
 
   return output;
+}
+
+function defineComputedProperty<T extends object, K extends PropertyKey, V>(
+  target: T,
+  key: K,
+  get: (input: T) => V,
+): asserts target is T & { readonly [P in K]: V } {
+  Object.defineProperty(target, key, {
+    get: () => get(target),
+  });
 }
