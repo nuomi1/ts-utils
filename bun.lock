@@ -17,12 +17,14 @@
       "peerDependencies": {
         "@notionhq/client": "*",
         "canonical-json": "*",
+        "p-map": "*",
         "typescript": "^7.1.2",
         "zod": "*",
       },
       "optionalPeers": [
         "@notionhq/client",
         "canonical-json",
+        "p-map",
         "zod",
       ],
     },
