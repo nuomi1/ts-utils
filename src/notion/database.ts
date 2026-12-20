@@ -19,6 +19,17 @@ export type NotionDatabaseConfig<T> = {
 /** A database row read from Notion, carrying the page id plus mapped schema fields. */
 export type NotionDatabaseRow<T> = T & { id: string };
 
+function assertReadFields<T>(
+  row: { id: string },
+  configs: NotionDatabaseConfig<T>[],
+): asserts row is NotionDatabaseRow<T> {
+  for (const config of configs) {
+    if (config.read !== undefined && !(config.field in row)) {
+      throw new Error(`Field "${String(config.field)}" was not read into row "${row.id}"`);
+    }
+  }
+}
+
 /** Read all full pages from a Notion data source and map them into schema rows. */
 export async function readDatabase<T>(
   client: Client,
@@ -33,7 +44,7 @@ export async function readDatabase<T>(
       continue;
     }
 
-    const row = { id: page.id } as NotionDatabaseRow<T>;
+    const row = { id: page.id };
 
     for (const config of configs) {
       if (config.read === undefined) {
@@ -44,6 +55,7 @@ export async function readDatabase<T>(
       Object.assign(row, { [config.field]: value });
     }
 
+    assertReadFields(row, configs);
     rows.push(row);
   }
 
