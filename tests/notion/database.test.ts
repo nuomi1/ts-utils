@@ -28,35 +28,84 @@ type Query = (args: {
   start_cursor?: string | null;
 }) => Promise<QueryDataSourceResponse>;
 
+function assertClient(client: unknown): asserts client is Client {
+  if (typeof client !== "object" || client === null) {
+    throw new Error("Client stub must be an object");
+  }
+
+  if (!("dataSources" in client) || !("pages" in client)) {
+    throw new Error("Client stub must expose dataSources and pages");
+  }
+}
+
+function assertPageObjectResponse(page: unknown): asserts page is PageObjectResponse {
+  if (typeof page !== "object" || page === null || !("object" in page) || page.object !== "page") {
+    throw new Error("Expected a page object response");
+  }
+}
+
+function assertQueryDataSourceResponse(
+  response: unknown,
+): asserts response is QueryDataSourceResponse {
+  if (
+    typeof response !== "object" ||
+    response === null ||
+    !("object" in response) ||
+    response.object !== "list"
+  ) {
+    throw new Error("Expected a query data source response");
+  }
+}
+
 function databaseClient(
   query: Query,
   update: (args: UpdatePageParameters) => Promise<unknown>,
 ): Client {
-  return {
+  const client = {
     dataSources: { query },
     pages: { update },
-  } as unknown as Client;
+  };
+
+  assertClient(client);
+
+  return client;
+}
+
+async function emptyQuery(): Promise<QueryDataSourceResponse> {
+  return queryResponse([]);
+}
+
+async function noopUpdate(): Promise<unknown> {
+  return undefined;
 }
 
 function pageWith(id: string, properties: Record<string, unknown>): PageObjectResponse {
-  return {
+  const page = {
     id,
     object: "page",
     properties,
     url: `https://www.notion.so/${id}`,
-  } as unknown as PageObjectResponse;
+  };
+
+  assertPageObjectResponse(page);
+
+  return page;
 }
 
 function queryResponse(
   results: unknown[],
   nextCursor: string | null = null,
 ): QueryDataSourceResponse {
-  return {
+  const response = {
     has_more: nextCursor !== null,
     next_cursor: nextCursor,
     object: "list",
     results,
-  } as unknown as QueryDataSourceResponse;
+  };
+
+  assertQueryDataSourceResponse(response);
+
+  return response;
 }
 
 test("readDatabase collects full pages across cursors", async () => {
@@ -92,8 +141,7 @@ test("readDatabase collects full pages across cursors", async () => {
 
     return queryResponse([secondPage]);
   };
-  const update = async (): Promise<unknown> => undefined;
-  const client = databaseClient(query, update);
+  const client = databaseClient(query, noopUpdate);
   const config: NotionDatabaseConfig<Row>[] = [
     { column: "Active", field: "active", read: getCheckbox },
     { column: "Name", field: "name", read: getTitle },
@@ -123,8 +171,7 @@ test("readDatabase leaves fields without a reader unset", async () => {
     Price: { id: "price", number: 12.5, type: "number" },
   });
   const query = async (): Promise<QueryDataSourceResponse> => queryResponse([page]);
-  const update = async (): Promise<unknown> => undefined;
-  const client = databaseClient(query, update);
+  const client = databaseClient(query, noopUpdate);
   const config: NotionDatabaseConfig<Row>[] = [
     { column: "Active", field: "active", read: getCheckbox },
     { column: "Name", field: "name", read: getTitle },
@@ -140,8 +187,7 @@ test("readDatabase leaves fields without a reader unset", async () => {
 test("readDatabase returns only the page id when no readers are configured", async () => {
   const page = pageWith("page-1", {});
   const query = async (): Promise<QueryDataSourceResponse> => queryResponse([page]);
-  const update = async (): Promise<unknown> => undefined;
-  const client = databaseClient(query, update);
+  const client = databaseClient(query, noopUpdate);
 
   const rows = await readDatabase<Row>(client, "data-source-id", []);
 
@@ -150,13 +196,12 @@ test("readDatabase returns only the page id when no readers are configured", asy
 
 test("writeDatabase builds properties from configured writers", async () => {
   const updates: UpdatePageParameters[] = [];
-  const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
   const update = async (args: UpdatePageParameters): Promise<unknown> => {
     updates.push(args);
 
     return undefined;
   };
-  const client = databaseClient(query, update);
+  const client = databaseClient(emptyQuery, update);
   const rows: NotionDatabaseRow<Row>[] = [
     { active: true, id: "page-1", name: ["Alpha"], price: 12.5 },
   ];
@@ -185,7 +230,6 @@ test("writeDatabase builds properties from configured writers", async () => {
 test("writeDatabase updates pages before awaiting the sleep callback", async () => {
   const events: string[] = [];
   const sleepResolvers: (() => void)[] = [];
-  const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
   const update = async (args: UpdatePageParameters): Promise<unknown> => {
     events.push(`update:${args.page_id}`);
 
@@ -198,7 +242,7 @@ test("writeDatabase updates pages before awaiting the sleep callback", async () 
       sleepResolvers.push(resolve);
     });
   };
-  const client = databaseClient(query, update);
+  const client = databaseClient(emptyQuery, update);
   const rows: NotionDatabaseRow<Row>[] = [
     { active: true, id: "page-1", name: ["Alpha"], price: 12.5 },
     { active: true, id: "page-2", name: ["Beta"], price: 20 },

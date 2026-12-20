@@ -27,8 +27,22 @@ import {
   setURL,
 } from "../../src/notion/property.ts";
 
+function assertPageObjectResponse(page: unknown): asserts page is PageObjectResponse {
+  if (typeof page !== "object" || page === null || !("object" in page) || page.object !== "page") {
+    throw new Error("Expected a page object response");
+  }
+}
+
 function pageWith(properties: Record<string, unknown>): PageObjectResponse {
-  return { id: "page-id", properties } as unknown as PageObjectResponse;
+  const page = {
+    id: "page-id",
+    object: "page",
+    properties,
+  };
+
+  assertPageObjectResponse(page);
+
+  return page;
 }
 
 test("getCheckbox returns the checkbox value", () => {

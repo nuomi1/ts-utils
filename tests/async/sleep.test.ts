@@ -10,6 +10,7 @@ test("sleep accepts custom min and max delays", async () => {
     let settled = false;
     const pending: Promise<void> = sleep(100, 200).then(() => {
       settled = true;
+      return undefined;
     });
 
     await vi.advanceTimersByTimeAsync(149);
@@ -32,6 +33,7 @@ test("sleep waits for a random default delay between one and three seconds", asy
     let settled = false;
     const pending: Promise<void> = sleep().then(() => {
       settled = true;
+      return undefined;
     });
 
     await vi.advanceTimersByTimeAsync(1999);
