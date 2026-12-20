@@ -1,9 +1,11 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
 
 import pMap from "p-map";
 import type { z } from "zod";
+
+import { readValidatedJSON } from "./read-validated-json.ts";
 
 const CONCURRENCY = Math.max(1, Math.floor(availableParallelism() / 2));
 
@@ -19,9 +21,7 @@ export async function loadValidatedJSON<T>(dir: string, schema: z.ZodType<T>): P
   const rows = await pMap(
     files,
     async (file) => {
-      const text = await readFile(file, "utf8");
-      const data = JSON.parse(text);
-      const validated = schema.parse(data);
+      const { validated } = await readValidatedJSON(file, schema);
 
       return validated;
     },
