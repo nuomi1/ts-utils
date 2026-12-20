@@ -1,3 +1,4 @@
+export * from "./async/index.ts";
 export * from "./collection/index.ts";
 export * from "./crypto/index.ts";
 export * from "./json/index.ts";

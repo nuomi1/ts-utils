@@ -10,6 +10,7 @@ export default defineConfig({
     },
     dts: true,
     entry: {
+      "async/index": "src/async/index.ts",
       "collection/index": "src/collection/index.ts",
       "crypto/index": "src/crypto/index.ts",
       index: "src/index.ts",
