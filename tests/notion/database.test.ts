@@ -3,6 +3,7 @@ import type {
   PageObjectResponse,
   QueryDataSourceResponse,
   UpdatePageParameters,
+  UpdatePageResponse,
 } from "@notionhq/client";
 import { expect, test } from "vite-plus/test";
 
@@ -227,19 +228,19 @@ test("writeDatabase builds properties from configured writers", async () => {
   ]);
 });
 
-test("writeDatabase updates pages sequentially and awaits sleep between them", async () => {
+test("writeDatabase updates pages sequentially and awaits completion with responses", async () => {
   const events: string[] = [];
-  const sleepResolvers: (() => void)[] = [];
+  const completionResolvers: (() => void)[] = [];
   const update = async (args: UpdatePageParameters): Promise<unknown> => {
     events.push(`update:${args.page_id}`);
 
-    return undefined;
+    return pageWith(`updated-${args.page_id}`, {});
   };
-  const sleep = (): Promise<void> => {
-    events.push("sleep");
+  const completion = (response: UpdatePageResponse): Promise<void> => {
+    events.push(`completion:${response.id}`);
 
     return new Promise((resolve) => {
-      sleepResolvers.push(resolve);
+      completionResolvers.push(resolve);
     });
   };
   const client = databaseClient(emptyQuery, update);
@@ -251,21 +252,26 @@ test("writeDatabase updates pages sequentially and awaits sleep between them", a
     { column: "Price", field: "price", write: setNumber },
   ];
 
-  const pending = writeDatabase(client, rows, config, sleep);
+  const pending = writeDatabase(client, rows, config, completion);
 
   await new Promise((resolve) => setTimeout(resolve, 0));
 
-  expect(events).toEqual(["update:page-1", "sleep"]);
-  expect(sleepResolvers).toHaveLength(1);
+  expect(events).toEqual(["update:page-1", "completion:updated-page-1"]);
+  expect(completionResolvers).toHaveLength(1);
 
-  sleepResolvers[0]!();
+  completionResolvers[0]!();
 
   await new Promise((resolve) => setTimeout(resolve, 0));
 
-  expect(events).toEqual(["update:page-1", "sleep", "update:page-2", "sleep"]);
-  expect(sleepResolvers).toHaveLength(2);
+  expect(events).toEqual([
+    "update:page-1",
+    "completion:updated-page-1",
+    "update:page-2",
+    "completion:updated-page-2",
+  ]);
+  expect(completionResolvers).toHaveLength(2);
 
-  sleepResolvers[1]!();
+  completionResolvers[1]!();
 
   await pending;
 });
