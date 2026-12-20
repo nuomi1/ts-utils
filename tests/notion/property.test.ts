@@ -1,5 +1,6 @@
 import type { PageObjectResponse } from "@notionhq/client";
 import { expect, test } from "vite-plus/test";
+import { z } from "zod";
 
 import {
   getCheckbox,
@@ -191,8 +192,8 @@ test("getMultiSelect returns the selected option names", () => {
     },
   });
 
-  expect(getMultiSelect<"A" | "B">(page, "Plans")).toEqual(["A", "B"]);
-  expect(getMultiSelect(page, "Empty")).toEqual([]);
+  expect(getMultiSelect(page, "Plans", z.enum(["A", "B"]))).toEqual(["A", "B"]);
+  expect(getMultiSelect(page, "Empty", z.enum(["A", "B"]))).toEqual([]);
 });
 
 test("getNumber returns the number or null", () => {
@@ -258,8 +259,8 @@ test("getSelect returns the selected option name or null", () => {
     Status: { id: "status", select: { name: "Ready" }, type: "select" },
   });
 
-  expect(getSelect<"Ready" | "Done">(page, "Status")).toBe("Ready");
-  expect(getSelect(page, "Empty")).toBeNull();
+  expect(getSelect(page, "Status", z.enum(["Ready", "Done"]))).toBe("Ready");
+  expect(getSelect(page, "Empty", z.enum(["Ready", "Done"]))).toBeNull();
 });
 
 test("getters reject missing columns", () => {

@@ -1,4 +1,5 @@
 import type { PageObjectResponse, UpdatePageParameters } from "@notionhq/client";
+import type { z } from "zod";
 
 /** A property value read from a Notion page response. */
 export type NotionPagePropertyResponse = PageObjectResponse["properties"][string];
@@ -107,15 +108,16 @@ export function getFormulaString(page: PageObjectResponse, column: string): stri
 }
 
 /** Read the option names of a multi-select property; returns an empty array when blank. */
-export function getMultiSelect<T extends string = string>(
+export function getMultiSelect<T extends string>(
   page: PageObjectResponse,
   column: string,
+  schema: z.ZodType<T>,
 ): T[] {
   const value = readProperty(page, column);
 
   if (value.type === "multi_select") {
     const names = value.multi_select.map((item) => item.name);
-    const selected = names as T[];
+    const selected = names.map((name) => schema.parse(name));
 
     return selected;
   }
@@ -167,15 +169,21 @@ export function getRichText(page: PageObjectResponse, column: string): string[] 
 }
 
 /** Read a select option name; returns null when no option is selected. */
-export function getSelect<T extends string = string>(
+export function getSelect<T extends string>(
   page: PageObjectResponse,
   column: string,
+  schema: z.ZodType<T>,
 ): T | null {
   const value = readProperty(page, column);
 
   if (value.type === "select") {
     const name = value.select?.name ?? null;
-    const selected = name as T | null;
+
+    if (name === null) {
+      return null;
+    }
+
+    const selected = schema.parse(name);
 
     return selected;
   }
