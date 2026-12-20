@@ -72,12 +72,5 @@
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "bun",
-      "version": "1.4.5",
-      "onFail": "download"
-    }
   }
 }
