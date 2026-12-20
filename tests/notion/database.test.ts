@@ -60,7 +60,7 @@ function queryResponse(
 }
 
 test("readDatabase collects full pages across cursors", async () => {
-  const calls: Array<{ data_source_id: string; start_cursor?: string | null }> = [];
+  const calls: { data_source_id: string; start_cursor?: string | null }[] = [];
   const firstPage = pageWith("page-1", {
     Active: { checkbox: true, id: "active", type: "checkbox" },
     Name: {
@@ -184,7 +184,7 @@ test("writeDatabase builds properties from configured writers", async () => {
 
 test("writeDatabase updates pages before awaiting the sleep callback", async () => {
   const events: string[] = [];
-  const sleepResolvers: Array<() => void> = [];
+  const sleepResolvers: (() => void)[] = [];
   const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
   const update = async (args: UpdatePageParameters): Promise<unknown> => {
     events.push(`update:${args.page_id}`);
