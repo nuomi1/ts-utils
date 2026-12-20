@@ -10,18 +10,18 @@ import { readValidatedJSON } from "./read-validated-json.ts";
 const CONCURRENCY = Math.max(1, Math.floor(availableParallelism() / 2));
 
 /** Read and validate every JSON file under a directory in sorted path order. */
-export async function loadValidatedJSON<T>(dir: string, schema: z.ZodType<T>): Promise<T[]> {
-  const entries = await readdir(dir, { recursive: true, withFileTypes: true });
+export async function loadValidatedJSON<T>(dirPath: string, schema: z.ZodType<T>): Promise<T[]> {
+  const entries = await readdir(dirPath, { recursive: true, withFileTypes: true });
 
-  const files = entries
+  const filePaths = entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
     .map((entry) => join(entry.parentPath, entry.name))
     .toSorted((a, b) => a.localeCompare(b));
 
   const rows = await pMap(
-    files,
-    async (file) => {
-      const { validated } = await readValidatedJSON(file, schema);
+    filePaths,
+    async (filePath) => {
+      const { validated } = await readValidatedJSON(filePath, schema);
 
       return validated;
     },
