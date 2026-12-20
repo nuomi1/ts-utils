@@ -10,7 +10,7 @@ export async function loadValidatedJSON<T>(dir: string, schema: z.ZodType<T>): P
   const files = entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
     .map((entry) => join(entry.parentPath, entry.name))
-    .sort();
+    .toSorted((a, b) => a.localeCompare(b));
 
   const tasks = files.map(async (file) => {
     const text = await readFile(file, "utf8");
