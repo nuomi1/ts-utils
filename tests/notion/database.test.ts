@@ -148,6 +148,40 @@ test("readDatabase returns only the page id when no readers are configured", asy
   expect(rows).toEqual([{ id: "page-1" }]);
 });
 
+test("writeDatabase builds properties from configured writers", async () => {
+  const updates: UpdatePageParameters[] = [];
+  const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
+  const update = async (args: UpdatePageParameters): Promise<unknown> => {
+    updates.push(args);
+
+    return undefined;
+  };
+  const client = databaseClient(query, update);
+  const rows: NotionDatabaseRow<Row>[] = [
+    { active: true, id: "page-1", name: ["Alpha"], price: 12.5 },
+  ];
+  const config: NotionDatabaseConfig<Row>[] = [
+    { column: "Active", field: "active", write: setCheckbox },
+    { column: "Name", field: "name", write: setTitle },
+    { column: "Price", field: "price", read: getNumber },
+  ];
+
+  await writeDatabase(client, rows, config);
+
+  expect(updates).toEqual([
+    {
+      page_id: "page-1",
+      properties: {
+        Active: { checkbox: true, type: "checkbox" },
+        Name: {
+          title: [{ text: { content: "Alpha" }, type: "text" }],
+          type: "title",
+        },
+      },
+    },
+  ]);
+});
+
 test("writeDatabase updates pages before awaiting the sleep callback", async () => {
   const events: string[] = [];
   const sleepResolvers: Array<() => void> = [];
@@ -173,7 +207,7 @@ test("writeDatabase updates pages before awaiting the sleep callback", async () 
     { column: "Price", field: "price", write: setNumber },
   ];
 
-  const pending = writeDatabase(client, rows, config, undefined, sleep);
+  const pending = writeDatabase(client, rows, config, sleep);
 
   await Promise.resolve();
 
@@ -184,76 +218,5 @@ test("writeDatabase updates pages before awaiting the sleep callback", async () 
     resolve();
   }
 
-  const summary = await pending;
-
-  expect(summary).toEqual({ skipped: 0, updated: 2 });
-});
-
-test("writeDatabase builds properties from configured writers", async () => {
-  const updates: UpdatePageParameters[] = [];
-  const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
-  const update = async (args: UpdatePageParameters): Promise<unknown> => {
-    updates.push(args);
-
-    return undefined;
-  };
-  const client = databaseClient(query, update);
-  const rows: NotionDatabaseRow<Row>[] = [
-    { active: true, id: "page-1", name: ["Alpha"], price: 12.5 },
-  ];
-  const config: NotionDatabaseConfig<Row>[] = [
-    { column: "Active", field: "active", write: setCheckbox },
-    { column: "Name", field: "name", write: setTitle },
-    { column: "Price", field: "price", read: getNumber },
-  ];
-
-  const summary = await writeDatabase(client, rows, config);
-
-  expect(summary).toEqual({ skipped: 0, updated: 1 });
-  expect(updates).toEqual([
-    {
-      page_id: "page-1",
-      properties: {
-        Active: { checkbox: true, type: "checkbox" },
-        Name: {
-          title: [{ text: { content: "Alpha" }, type: "text" }],
-          type: "title",
-        },
-      },
-    },
-  ]);
-});
-
-test("writeDatabase skips rows matched by the skip callback", async () => {
-  const updates: UpdatePageParameters[] = [];
-  const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
-  const update = async (args: UpdatePageParameters): Promise<unknown> => {
-    updates.push(args);
-
-    return undefined;
-  };
-  const client = databaseClient(query, update);
-  const rows: NotionDatabaseRow<Row>[] = [
-    { active: false, id: "page-1", name: ["Alpha"], price: 12.5 },
-    { active: true, id: "page-2", name: ["Beta"], price: 20 },
-  ];
-  const config: NotionDatabaseConfig<Row>[] = [
-    { column: "Price", field: "price", write: setNumber },
-  ];
-  const skippedRows: NotionDatabaseRow<Row>[] = [];
-
-  const summary = await writeDatabase(client, rows, config, (row) => {
-    skippedRows.push(row);
-
-    return row.id === "page-2";
-  });
-
-  expect(summary).toEqual({ skipped: 1, updated: 1 });
-  expect(skippedRows).toEqual(rows);
-  expect(updates).toEqual([
-    {
-      page_id: "page-1",
-      properties: { Price: { number: 12.5, type: "number" } },
-    },
-  ]);
+  await pending;
 });

@@ -19,12 +19,6 @@ export type NotionDatabaseConfig<T> = {
 /** A database row read from Notion, carrying the page id plus mapped schema fields. */
 export type NotionDatabaseRow<T> = T & { id: string };
 
-/** Counts returned after writing database rows. */
-export type NotionDatabaseWriteSummary = {
-  skipped: number;
-  updated: number;
-};
-
 /** Read all full pages from a Notion data source and map them into schema rows. */
 export async function readDatabase<T>(
   client: Client,
@@ -56,23 +50,16 @@ export async function readDatabase<T>(
   return rows;
 }
 
-/** Write schema rows back to Notion pages, skipping entries matched by `skip`. */
+/** Write schema rows back to Notion pages. */
 export async function writeDatabase<T>(
   client: Client,
   rows: NotionDatabaseRow<T>[],
   configs: NotionDatabaseConfig<T>[],
-  skip?: (row: NotionDatabaseRow<T>) => boolean,
   sleep?: () => Promise<void>,
-): Promise<NotionDatabaseWriteSummary> {
+): Promise<void> {
   const pages: UpdatePageParameters[] = [];
-  let skipped = 0;
 
   for (const row of rows) {
-    if (skip?.(row) === true) {
-      skipped += 1;
-      continue;
-    }
-
     const properties: Record<string, NotionPagePropertyRequest> = {};
 
     for (const config of configs) {
@@ -94,6 +81,4 @@ export async function writeDatabase<T>(
   });
 
   await Promise.all(tasks);
-
-  return { skipped, updated: pages.length };
 }
