@@ -46,17 +46,17 @@
   },
   "devDependencies": {
     "@notionhq/client": "^5.35.2",
-    "@nuomi1/config": "^0.0.3",
-    "@types/bun": "^1.4.5",
+    "@nuomi1/config": "^0.0.4",
+    "@types/bun": "^1.5.0",
     "canonical-json": "^0.4.0",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
-    "vite-plus": "1.11.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
     "@notionhq/client": "*",
     "canonical-json": "*",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "zod": "*"
   },
   "peerDependenciesMeta": {
