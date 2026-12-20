@@ -6,7 +6,7 @@
       "name": "@nuomi1/utils",
       "devDependencies": {
         "@notionhq/client": "^5.35.2",
-        "@nuomi1/config": "^0.0.4",
+        "@nuomi1/config": "^0.0.5",
         "@types/bun": "^1.5.0",
         "canonical-json": "^0.4.0",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
@@ -46,7 +46,7 @@
 
     "@notionhq/client": ["@notionhq/client@5.35.2", "", {}, "sha512-XMAfUEN6u7f2do0cGiychw7Eo5N883Gr8rpnegBIiuORvQV27O9Rm2Y3T0sv7g/qVZd6V1jWD9QDqgcLZqaMZw=="],
 
-    "@nuomi1/config": ["@nuomi1/config@0.0.4", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-6Ju99Zn/YI8vPkdSW0K7bVAT12Jb8vKzSJp/5qmJshpTtDq20+uf1pgQT1vT73pFDDWS+kJI/TV5qIb3vCqYfw=="],
+    "@nuomi1/config": ["@nuomi1/config@0.0.5", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-eKVSvYbyFd0xxrtgOqzDHoCHOl5R9tnWjWawUGoiulM8c7KEVyaJeciSYSVbe9HdH5SyusUqw6lQY9MGocLb0A=="],
 
     "@oxc-project/runtime": ["@oxc-project/runtime@0.163.0", "", {}, "sha512-g96nmZOYk0xnAgk7qApw880sAFKUqWn5ImOK7yBg/26LLBse9Eh1n3O9c/QZMzcRHCYJsyTDYrouFyejzBnmmA=="],
 
