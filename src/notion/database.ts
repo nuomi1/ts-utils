@@ -62,6 +62,20 @@ export async function readDatabase<T>(
   return rows;
 }
 
+function writeProperty<T, K extends keyof T>(
+  row: NotionDatabaseRow<T>,
+  config: NotionDatabaseFieldConfig<T, K>,
+): NotionPagePropertyRequest | undefined {
+  if (config.write === undefined) {
+    return undefined;
+  }
+
+  const value = row[config.field];
+  const property = config.write(value);
+
+  return property;
+}
+
 /** Write schema rows back to Notion pages. */
 export async function writeDatabase<T>(
   client: Client,
@@ -72,16 +86,16 @@ export async function writeDatabase<T>(
   const pages: UpdatePageParameters[] = [];
 
   for (const row of rows) {
-    const properties: Record<string, NotionPagePropertyRequest> = {};
+    const properties: NonNullable<UpdatePageParameters["properties"]> = {};
 
     for (const config of configs) {
-      if (config.write === undefined) {
+      const property = writeProperty(row, config);
+
+      if (property === undefined) {
         continue;
       }
 
-      const value = row[config.field];
-      const write = config.write as (input: unknown) => NotionPagePropertyRequest;
-      properties[config.column] = write(value);
+      properties[config.column] = property;
     }
 
     pages.push({ page_id: row.id, properties });
