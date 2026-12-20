@@ -148,6 +148,47 @@ test("readDatabase returns only the page id when no readers are configured", asy
   expect(rows).toEqual([{ id: "page-1" }]);
 });
 
+test("writeDatabase updates pages before awaiting the sleep callback", async () => {
+  const events: string[] = [];
+  const sleepResolvers: Array<() => void> = [];
+  const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);
+  const update = async (args: UpdatePageParameters): Promise<unknown> => {
+    events.push(`update:${args.page_id}`);
+
+    return undefined;
+  };
+  const sleep = (): Promise<void> => {
+    events.push("sleep");
+
+    return new Promise((resolve) => {
+      sleepResolvers.push(resolve);
+    });
+  };
+  const client = databaseClient(query, update);
+  const rows: NotionDatabaseRow<Row>[] = [
+    { active: true, id: "page-1", name: ["Alpha"], price: 12.5 },
+    { active: true, id: "page-2", name: ["Beta"], price: 20 },
+  ];
+  const config: NotionDatabaseConfig<Row>[] = [
+    { column: "Price", field: "price", write: setNumber },
+  ];
+
+  const pending = writeDatabase(client, rows, config, undefined, sleep);
+
+  await Promise.resolve();
+
+  expect(events).toEqual(["update:page-1", "update:page-2", "sleep", "sleep"]);
+  expect(sleepResolvers).toHaveLength(2);
+
+  for (const resolve of sleepResolvers) {
+    resolve();
+  }
+
+  const summary = await pending;
+
+  expect(summary).toEqual({ skipped: 0, updated: 2 });
+});
+
 test("writeDatabase builds properties from configured writers", async () => {
   const updates: UpdatePageParameters[] = [];
   const query = async (): Promise<QueryDataSourceResponse> => queryResponse([]);

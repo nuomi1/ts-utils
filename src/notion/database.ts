@@ -62,6 +62,7 @@ export async function writeDatabase<T>(
   rows: NotionDatabaseRow<T>[],
   configs: NotionDatabaseConfig<T>[],
   skip?: (row: NotionDatabaseRow<T>) => boolean,
+  sleep?: () => Promise<void>,
 ): Promise<NotionDatabaseWriteSummary> {
   const pages: UpdatePageParameters[] = [];
   let skipped = 0;
@@ -89,6 +90,7 @@ export async function writeDatabase<T>(
 
   const tasks = pages.map(async (page) => {
     await client.pages.update(page);
+    await sleep?.();
   });
 
   await Promise.all(tasks);
