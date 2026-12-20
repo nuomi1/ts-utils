@@ -1,5 +1,6 @@
 import { isFullPage, iteratePaginatedAPI } from "@notionhq/client";
 import type { Client, PageObjectResponse, UpdatePageParameters } from "@notionhq/client";
+import pMap from "p-map";
 
 import type { NotionPagePropertyRequest } from "./property.ts";
 
@@ -101,10 +102,12 @@ export async function writeDatabase<T>(
     pages.push({ page_id: row.id, properties });
   }
 
-  const tasks = pages.map(async (page) => {
-    await client.pages.update(page);
-    await sleep?.();
-  });
-
-  await Promise.all(tasks);
+  await pMap(
+    pages,
+    async (page) => {
+      await client.pages.update(page);
+      await sleep?.();
+    },
+    { concurrency: 1 },
+  );
 }

@@ -227,7 +227,7 @@ test("writeDatabase builds properties from configured writers", async () => {
   ]);
 });
 
-test("writeDatabase updates pages before awaiting the sleep callback", async () => {
+test("writeDatabase updates pages sequentially and awaits sleep between them", async () => {
   const events: string[] = [];
   const sleepResolvers: (() => void)[] = [];
   const update = async (args: UpdatePageParameters): Promise<unknown> => {
@@ -253,14 +253,19 @@ test("writeDatabase updates pages before awaiting the sleep callback", async () 
 
   const pending = writeDatabase(client, rows, config, sleep);
 
-  await Promise.resolve();
+  await new Promise((resolve) => setTimeout(resolve, 0));
 
-  expect(events).toEqual(["update:page-1", "update:page-2", "sleep", "sleep"]);
+  expect(events).toEqual(["update:page-1", "sleep"]);
+  expect(sleepResolvers).toHaveLength(1);
+
+  sleepResolvers[0]!();
+
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(events).toEqual(["update:page-1", "sleep", "update:page-2", "sleep"]);
   expect(sleepResolvers).toHaveLength(2);
 
-  for (const resolve of sleepResolvers) {
-    resolve();
-  }
+  sleepResolvers[1]!();
 
   await pending;
 });
