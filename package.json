@@ -26,12 +26,23 @@
   "exports": {
     ".": "./dist/index.mjs",
     "./async": "./dist/async/index.mjs",
+    "./async/sleep": "./dist/async/sleep.mjs",
     "./citty": "./dist/citty/index.mjs",
+    "./citty/define-command": "./dist/citty/define-command.mjs",
     "./collection": "./dist/collection/index.mjs",
+    "./collection/to-sorted-map": "./dist/collection/to-sorted-map.mjs",
     "./crypto": "./dist/crypto/index.mjs",
+    "./crypto/sha256": "./dist/crypto/sha256.mjs",
     "./json": "./dist/json/index.mjs",
+    "./json/canonical-json": "./dist/json/canonical-json.mjs",
+    "./json/format-json-file": "./dist/json/format-json-file.mjs",
+    "./json/load-validated-json": "./dist/json/load-validated-json.mjs",
+    "./json/read-validated-json": "./dist/json/read-validated-json.mjs",
     "./notion": "./dist/notion/index.mjs",
+    "./notion/database": "./dist/notion/database.mjs",
+    "./notion/property": "./dist/notion/property.mjs",
     "./object": "./dist/object/index.mjs",
+    "./object/with-computed-property": "./dist/object/with-computed-property.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {
