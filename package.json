@@ -33,6 +33,8 @@
     "./collection/to-sorted-map": "./dist/collection/to-sorted-map.mjs",
     "./crypto": "./dist/crypto/index.mjs",
     "./crypto/sha256": "./dist/crypto/sha256.mjs",
+    "./finance": "./dist/finance/index.mjs",
+    "./finance/security-code": "./dist/finance/security-code.mjs",
     "./json": "./dist/json/index.mjs",
     "./json/canonical-json": "./dist/json/canonical-json.mjs",
     "./json/format-json-file": "./dist/json/format-json-file.mjs",

@@ -18,6 +18,8 @@ export default defineConfig({
       "collection/to-sorted-map": "src/collection/to-sorted-map.ts",
       "crypto/index": "src/crypto/index.ts",
       "crypto/sha256": "src/crypto/sha256.ts",
+      "finance/index": "src/finance/index.ts",
+      "finance/security-code": "src/finance/security-code.ts",
       index: "src/index.ts",
       "json/canonical-json": "src/json/canonical-json.ts",
       "json/format-json-file": "src/json/format-json-file.ts",
