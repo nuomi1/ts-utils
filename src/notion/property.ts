@@ -1,4 +1,9 @@
-import type { PageObjectResponse, UpdatePageParameters } from "@notionhq/client";
+import type {
+  DateRequest,
+  DateResponse,
+  PageObjectResponse,
+  UpdatePageParameters,
+} from "@notionhq/client";
 import type { z } from "zod";
 
 /** A property value read from a Notion page response. */
@@ -32,14 +37,12 @@ export function getCheckbox(page: PageObjectResponse, column: string): boolean {
   return mismatch(column, page, "checkbox");
 }
 
-/** Read the start date of a date property; returns null when blank. */
-export function getDate(page: PageObjectResponse, column: string): string | null {
+/** Read a date property; returns null when blank. */
+export function getDate(page: PageObjectResponse, column: string): DateResponse | null {
   const value = readProperty(page, column);
 
   if (value.type === "date") {
-    const start = value.date?.start ?? null;
-
-    return start;
+    return value.date;
   }
 
   return mismatch(column, page, "date");
@@ -60,15 +63,13 @@ export function getFormulaBoolean(page: PageObjectResponse, column: string): boo
   return mismatch(column, page, "formula");
 }
 
-/** Read the start date of a date formula property; returns null when blank. */
-export function getFormulaDate(page: PageObjectResponse, column: string): string | null {
+/** Read a date formula property; returns null when blank. */
+export function getFormulaDate(page: PageObjectResponse, column: string): DateResponse | null {
   const value = readProperty(page, column);
 
   if (value.type === "formula") {
     if (value.formula.type === "date") {
-      const start = value.formula.date?.start ?? null;
-
-      return start;
+      return value.formula.date;
     }
 
     return mismatch(column, page, "formula.date");
@@ -228,10 +229,10 @@ export function setCheckbox(value: boolean): NotionPagePropertyRequest {
   };
 }
 
-/** Build a date property payload using the start date; null clears the value. */
-export function setDate(value: string | null): NotionPagePropertyRequest {
+/** Build a date property payload; null clears the value. */
+export function setDate(value: DateRequest | null): NotionPagePropertyRequest {
   return {
-    date: value === null ? null : { start: value },
+    date: value,
     type: "date",
   };
 }

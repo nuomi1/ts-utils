@@ -55,13 +55,31 @@ test("getCheckbox returns the checkbox value", () => {
   expect(getCheckbox(page, "Empty")).toBe(false);
 });
 
-test("getDate returns the start date or null", () => {
+test("getDate returns the date or null", () => {
   const page = pageWith({
-    Created: { date: { start: "2026-12-18" }, id: "created", type: "date" },
+    Created: {
+      date: { end: null, start: "2026-12-18", time_zone: null },
+      id: "created",
+      type: "date",
+    },
     Empty: { date: null, id: "empty", type: "date" },
+    Range: {
+      date: { end: "2026-12-20", start: "2026-12-18", time_zone: "Asia/Shanghai" },
+      id: "range",
+      type: "date",
+    },
   });
 
-  expect(getDate(page, "Created")).toBe("2026-12-18");
+  expect(getDate(page, "Created")).toEqual({
+    end: null,
+    start: "2026-12-18",
+    time_zone: null,
+  });
+  expect(getDate(page, "Range")).toEqual({
+    end: "2026-12-20",
+    start: "2026-12-18",
+    time_zone: "Asia/Shanghai",
+  });
   expect(getDate(page, "Empty")).toBeNull();
 });
 
@@ -111,10 +129,13 @@ test("getFormulaDate rejects properties that are not a date formula", () => {
   expect(() => getFormulaDate(page, "Link")).toThrow(/is not of type formula/);
 });
 
-test("getFormulaDate returns the formula start date or null", () => {
+test("getFormulaDate returns the formula date or null", () => {
   const page = pageWith({
     Due: {
-      formula: { date: { start: "2026-12-18" }, type: "date" },
+      formula: {
+        date: { end: "2026-12-20", start: "2026-12-18", time_zone: "Asia/Shanghai" },
+        type: "date",
+      },
       id: "due",
       type: "formula",
     },
@@ -125,7 +146,11 @@ test("getFormulaDate returns the formula start date or null", () => {
     },
   });
 
-  expect(getFormulaDate(page, "Due")).toBe("2026-12-18");
+  expect(getFormulaDate(page, "Due")).toEqual({
+    end: "2026-12-20",
+    start: "2026-12-18",
+    time_zone: "Asia/Shanghai",
+  });
   expect(getFormulaDate(page, "Empty")).toBeNull();
 });
 
@@ -342,7 +367,14 @@ test("setCheckbox builds a checkbox payload", () => {
 });
 
 test("setDate builds a date payload and clears it with null", () => {
-  expect(setDate("2026-12-18")).toEqual({ date: { start: "2026-12-18" }, type: "date" });
+  expect(setDate({ start: "2026-12-18" })).toEqual({
+    date: { start: "2026-12-18" },
+    type: "date",
+  });
+  expect(setDate({ end: "2026-12-20", start: "2026-12-18", time_zone: "Asia/Shanghai" })).toEqual({
+    date: { end: "2026-12-20", start: "2026-12-18", time_zone: "Asia/Shanghai" },
+    type: "date",
+  });
   expect(setDate(null)).toEqual({ date: null, type: "date" });
 });
 
