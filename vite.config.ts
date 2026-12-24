@@ -32,8 +32,14 @@ export default defineConfig({
       "notion/validate-page-keys": "src/notion/validate-page-keys.ts",
       "object/index": "src/object/index.ts",
       "object/with-computed-property": "src/object/with-computed-property.ts",
+      "scripts/validate-data-source": "scripts/validate-data-source.ts",
     },
-    exports: true,
+    exports: {
+      bin: {
+        "validate-data-source": "scripts/validate-data-source.ts",
+      },
+      exclude: ["scripts/validate-data-source"],
+    },
     sourcemap: true,
     unbundle: true,
   },

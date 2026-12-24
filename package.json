@@ -19,6 +19,9 @@
     "type": "git",
     "url": "https://github.com/nuomi1/ts-utils.git"
   },
+  "bin": {
+    "validate-data-source": "./dist/scripts/validate-data-source.mjs"
+  },
   "files": [
     "dist"
   ],
@@ -57,7 +60,8 @@
     "dev": "vp pack --watch",
     "prepare": "vp config",
     "prepublishOnly": "vp run build",
-    "test": "vp test"
+    "test": "vp test",
+    "validate-data-source": "node dist/scripts/validate-data-source.mjs"
   },
   "devDependencies": {
     "@notionhq/client": "^5.35.2",
