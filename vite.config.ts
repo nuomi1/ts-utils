@@ -29,6 +29,7 @@ export default defineConfig({
       "notion/database": "src/notion/database.ts",
       "notion/index": "src/notion/index.ts",
       "notion/property": "src/notion/property.ts",
+      "notion/validate-page-keys": "src/notion/validate-page-keys.ts",
       "object/index": "src/object/index.ts",
       "object/with-computed-property": "src/object/with-computed-property.ts",
     },
