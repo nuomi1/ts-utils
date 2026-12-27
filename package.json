@@ -44,6 +44,7 @@
     "./json/load-validated-json": "./dist/json/load-validated-json.mjs",
     "./json/read-validated-json": "./dist/json/read-validated-json.mjs",
     "./notion": "./dist/notion/index.mjs",
+    "./notion/context": "./dist/notion/context.mjs",
     "./notion/database": "./dist/notion/database.mjs",
     "./notion/property": "./dist/notion/property.mjs",
     "./notion/validate-page-keys": "./dist/notion/validate-page-keys.mjs",

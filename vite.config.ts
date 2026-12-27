@@ -26,6 +26,7 @@ export default defineConfig({
       "json/index": "src/json/index.ts",
       "json/load-validated-json": "src/json/load-validated-json.ts",
       "json/read-validated-json": "src/json/read-validated-json.ts",
+      "notion/context": "src/notion/context.ts",
       "notion/database": "src/notion/database.ts",
       "notion/index": "src/notion/index.ts",
       "notion/property": "src/notion/property.ts",
