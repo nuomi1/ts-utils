@@ -23,9 +23,8 @@ export function validatePageKeys<T>(context: NotionContext<T>): void {
   const mergedKeySet = new Set([...updatingKeySet, ...skippedKeySet]);
 
   if (!isDeepStrictEqual(pageKeySet, mergedKeySet)) {
-    const keys = [...pageKeySet.difference(mergedKeySet)]
-      .toSorted((a, b) => a.localeCompare(b))
-      .join(",");
+    const missingKeySet = pageKeySet.difference(mergedKeySet);
+    const keys = [...missingKeySet].toSorted((a, b) => a.localeCompare(b)).join(",");
     throw new Error(`Page keys do not match updating plus skipped keys: ${keys}`);
   }
 }
