@@ -16,14 +16,16 @@ export function validatePageKeys<T>(context: NotionContext<T>): void {
   const duplicateKeySet = updatingKeySet.intersection(skippedKeySet);
 
   if (duplicateKeySet.size > 0) {
-    const keys = [...duplicateKeySet].toSorted().join(",");
+    const keys = [...duplicateKeySet].toSorted((a, b) => a.localeCompare(b)).join(",");
     throw new Error(`Updating and skipped keys overlap: ${keys}`);
   }
 
   const mergedKeySet = new Set([...updatingKeySet, ...skippedKeySet]);
 
   if (!isDeepStrictEqual(pageKeySet, mergedKeySet)) {
-    const keys = [...pageKeySet.difference(mergedKeySet)].toSorted().join(",");
+    const keys = [...pageKeySet.difference(mergedKeySet)]
+      .toSorted((a, b) => a.localeCompare(b))
+      .join(",");
     throw new Error(`Page keys do not match updating plus skipped keys: ${keys}`);
   }
 }
