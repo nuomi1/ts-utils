@@ -13,10 +13,10 @@ export function validatePageKeys<T>(context: NotionContext<T>): void {
   const updatingKeySet = new Set(context.updatingPages.keys());
   const skippedKeySet = new Set(context.skippedPages.keys());
 
-  const duplicateKeys = [...updatingKeySet].filter((key) => skippedKeySet.has(key));
+  const duplicateKeySet = updatingKeySet.intersection(skippedKeySet);
 
-  if (duplicateKeys.length > 0) {
-    const keys = duplicateKeys.toSorted().join(",");
+  if (duplicateKeySet.size > 0) {
+    const keys = [...duplicateKeySet].toSorted().join(",");
     throw new Error(`Updating and skipped keys overlap: ${keys}`);
   }
 
