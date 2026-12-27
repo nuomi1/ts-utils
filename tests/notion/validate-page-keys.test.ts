@@ -3,13 +3,17 @@ import { expect, test } from "vite-plus/test";
 import { validatePageKeys } from "../../src/notion/validate-page-keys.ts";
 import type { NotionContext } from "../../src/notion/validate-page-keys.ts";
 
+interface TestPageData {
+  id: string;
+}
+
 function createContext(
   pageKeys: string[],
   updatingKeys: string[],
   skippedKeys: string[],
-): NotionContext<string> {
-  const toMap = (keys: string[]): Map<string, string> => {
-    return new Map(keys.map((key) => [key, key]));
+): NotionContext<TestPageData> {
+  const toMap = (keys: string[]): Map<string, TestPageData> => {
+    return new Map(keys.map((key) => [key, { id: key }]));
   };
 
   return {
