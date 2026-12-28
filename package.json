@@ -47,7 +47,6 @@
     "./notion/context": "./dist/notion/context.mjs",
     "./notion/database": "./dist/notion/database.mjs",
     "./notion/property": "./dist/notion/property.mjs",
-    "./notion/validate-page-keys": "./dist/notion/validate-page-keys.mjs",
     "./object": "./dist/object/index.mjs",
     "./object/with-computed-property": "./dist/object/with-computed-property.mjs",
     "./package.json": "./package.json"
