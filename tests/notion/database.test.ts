@@ -7,8 +7,8 @@ import type {
 } from "@notionhq/client";
 import { expect, test } from "vite-plus/test";
 
-import { readDatabase, writeDatabase } from "../../src/notion/database.ts";
-import type { NotionDatabaseConfig, NotionDatabaseRow } from "../../src/notion/database.ts";
+import { readDatabase, writeDatabase } from "@/src/notion/database.ts";
+import type { NotionDatabaseConfig, NotionDatabaseRow } from "@/src/notion/database.ts";
 import {
   getCheckbox,
   getNumber,
@@ -16,7 +16,7 @@ import {
   setCheckbox,
   setNumber,
   setTitle,
-} from "../../src/notion/property.ts";
+} from "@/src/notion/property.ts";
 
 type Row = {
   active: boolean;

@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { sha256 } from "../../src/crypto/sha256.ts";
+import { sha256 } from "@/src/crypto/sha256.ts";
 
 test("sha256 hashes an empty string", () => {
   expect(sha256("")).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");

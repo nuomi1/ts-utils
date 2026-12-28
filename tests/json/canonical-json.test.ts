@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { stringify } from "../../src/json/canonical-json.ts";
+import { stringify } from "@/src/json/canonical-json.ts";
 
 test("stringify sorts keys and indents with two spaces", () => {
   const input = Object.fromEntries([

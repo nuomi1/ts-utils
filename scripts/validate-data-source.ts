@@ -10,8 +10,8 @@ import type {
 import { runMain } from "citty";
 import { z } from "zod";
 
-import { defineCommand } from "../src/citty/define-command.ts";
-import { stringify } from "../src/json/canonical-json.ts";
+import { defineCommand } from "@/src/citty/define-command.ts";
+import { stringify } from "@/src/json/canonical-json.ts";
 
 const DEFAULT_ANNOTATIONS: AnnotationResponse = {
   bold: false,

@@ -1,1 +1,1 @@
-export * from "./with-computed-property.ts";
+export * from "@/src/object/with-computed-property.ts";

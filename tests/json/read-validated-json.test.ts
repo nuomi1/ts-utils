@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
 import { z } from "zod";
 
-import { readValidatedJSON } from "../../src/json/read-validated-json.ts";
+import { readValidatedJSON } from "@/src/json/read-validated-json.ts";
 
 const ItemSchema = z.object({
   id: z.number(),

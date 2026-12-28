@@ -5,7 +5,7 @@ import { join } from "node:path";
 import pMap from "p-map";
 import type { z } from "zod";
 
-import { readValidatedJSON } from "./read-validated-json.ts";
+import { readValidatedJSON } from "@/src/json/read-validated-json.ts";
 
 const CONCURRENCY = Math.max(1, Math.floor(availableParallelism() / 2));
 

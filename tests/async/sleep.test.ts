@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vite-plus/test";
 
-import { sleep } from "../../src/async/sleep.ts";
+import { sleep } from "@/src/async/sleep.ts";
 
 test("sleep accepts custom min and max delays", async () => {
   vi.useFakeTimers();

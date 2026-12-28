@@ -25,7 +25,7 @@ import {
   setSelect,
   setTitle,
   setURL,
-} from "../../src/notion/property.ts";
+} from "@/src/notion/property.ts";
 
 function assertPageObjectResponse(page: unknown): asserts page is PageObjectResponse {
   if (typeof page !== "object" || page === null || !("object" in page) || page.object !== "page") {

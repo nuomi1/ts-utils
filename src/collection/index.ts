@@ -1,1 +1,1 @@
-export * from "./to-sorted-map.ts";
+export * from "@/src/collection/to-sorted-map.ts";

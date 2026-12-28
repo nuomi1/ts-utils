@@ -7,11 +7,11 @@ import type {
 import { expect, test, vi } from "vite-plus/test";
 import { z } from "zod";
 
-import { stringify } from "../../src/json/canonical-json.ts";
-import type { NotionDatabaseConfig, NotionDatabaseRow } from "../../src/notion/database.ts";
-import { getPageDatas, setPageDatas } from "../../src/notion/page-data.ts";
-import type { NotionContext } from "../../src/notion/page-data.ts";
-import { getTitle, setNumber } from "../../src/notion/property.ts";
+import { stringify } from "@/src/json/canonical-json.ts";
+import type { NotionDatabaseConfig, NotionDatabaseRow } from "@/src/notion/database.ts";
+import { getPageDatas, setPageDatas } from "@/src/notion/page-data.ts";
+import type { NotionContext } from "@/src/notion/page-data.ts";
+import { getTitle, setNumber } from "@/src/notion/property.ts";
 
 type Row = {
   active: boolean;

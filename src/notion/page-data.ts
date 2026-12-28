@@ -3,11 +3,11 @@ import { isDeepStrictEqual } from "node:util";
 import type { Client } from "@notionhq/client";
 import type { z } from "zod";
 
-import { sleep } from "../async/sleep.ts";
-import { toSortedMap } from "../collection/to-sorted-map.ts";
-import { stringify } from "../json/canonical-json.ts";
-import { readDatabase, writeDatabase } from "./database.ts";
-import type { NotionDatabaseConfig, NotionDatabaseRow } from "./database.ts";
+import { sleep } from "@/src/async/sleep.ts";
+import { toSortedMap } from "@/src/collection/to-sorted-map.ts";
+import { stringify } from "@/src/json/canonical-json.ts";
+import { readDatabase, writeDatabase } from "@/src/notion/database.ts";
+import type { NotionDatabaseConfig, NotionDatabaseRow } from "@/src/notion/database.ts";
 
 /** A Notion page context holding all, updating, and skipped pages keyed by page key. */
 export type NotionContext<T> = {

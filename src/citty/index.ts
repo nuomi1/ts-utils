@@ -1,1 +1,1 @@
-export * from "./define-command.ts";
+export * from "@/src/citty/define-command.ts";

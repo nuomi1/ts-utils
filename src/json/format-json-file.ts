@@ -2,8 +2,8 @@ import { writeFile } from "node:fs/promises";
 
 import type { z } from "zod";
 
-import { stringify } from "./canonical-json.ts";
-import { readValidatedJSON } from "./read-validated-json.ts";
+import { stringify } from "@/src/json/canonical-json.ts";
+import { readValidatedJSON } from "@/src/json/read-validated-json.ts";
 
 /**
  * Parse a JSON file with the given schema and rewrite it as canonical JSON only when the content

@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { toSortedMap } from "../../src/collection/to-sorted-map.ts";
+import { toSortedMap } from "@/src/collection/to-sorted-map.ts";
 
 test("toSortedMap builds a map sorted by key", () => {
   const items = [

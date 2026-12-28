@@ -7,7 +7,7 @@ import type {
 } from "@notionhq/client";
 import pMap from "p-map";
 
-import type { NotionPagePropertyRequest } from "./property.ts";
+import type { NotionPagePropertyRequest } from "@/src/notion/property.ts";
 
 /** Map one schema field to a Notion column with optional read and write converters. */
 type NotionDatabaseFieldConfig<T, K extends keyof T> = {

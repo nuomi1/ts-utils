@@ -1,7 +1,7 @@
 import { expect, test } from "vite-plus/test";
 
-import type { InstrumentType, Market } from "../../src/finance/security-code.ts";
-import { inferInstrumentType, inferMarket } from "../../src/finance/security-code.ts";
+import type { InstrumentType, Market } from "@/src/finance/security-code.ts";
+import { inferInstrumentType, inferMarket } from "@/src/finance/security-code.ts";
 
 type CodeSegment = {
   end: number;

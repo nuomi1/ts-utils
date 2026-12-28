@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { withComputedProperty } from "../../src/object/with-computed-property.ts";
+import { withComputedProperty } from "@/src/object/with-computed-property.ts";
 
 test("withComputedProperty computes the value from the copied object", () => {
   const result = withComputedProperty({ a: 1, b: 2 }, "sum", (self) => self.a + self.b);

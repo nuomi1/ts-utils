@@ -3,7 +3,7 @@ import type { BooleanArgDef, EnumArgDef, PositionalArgDef } from "citty";
 import { expect, test } from "vite-plus/test";
 import { z } from "zod";
 
-import { defineCommand } from "../../src/citty/define-command.ts";
+import { defineCommand } from "@/src/citty/define-command.ts";
 
 test("defineCommand maps zod schema and meta to citty args", () => {
   const command = defineCommand({

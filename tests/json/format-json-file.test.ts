@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
 import { z } from "zod";
 
-import { formatJSONFile } from "../../src/json/format-json-file.ts";
+import { formatJSONFile } from "@/src/json/format-json-file.ts";
 
 const ItemSchema = z.object({
   id: z.number(),

@@ -1,1 +1,1 @@
-export * from "./sleep.ts";
+export * from "@/src/async/sleep.ts";
