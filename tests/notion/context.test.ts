@@ -9,9 +9,9 @@ import { z } from "zod";
 
 import { stringify } from "../../src/json/canonical-json.ts";
 import { getPageDatas, setPageDatas } from "../../src/notion/context.ts";
+import type { NotionContext } from "../../src/notion/context.ts";
 import type { NotionDatabaseConfig, NotionDatabaseRow } from "../../src/notion/database.ts";
 import { getTitle, setNumber } from "../../src/notion/property.ts";
-import type { NotionContext } from "../../src/notion/validate-page-keys.ts";
 
 type Row = {
   active: boolean;
@@ -255,4 +255,26 @@ test("setPageDatas rejects mismatched page keys before writing", async () => {
   const promise = setPageDatas(client, context, configs);
 
   await expect(promise).rejects.toThrow("Page keys do not match updating plus skipped keys: Beta");
+});
+
+test("setPageDatas rejects overlapping updating and skipped keys before writing", async () => {
+  const client = databaseClient(emptyQuery, noopUpdate);
+  const row: NotionDatabaseRow<Row> = {
+    active: true,
+    id: "page-1",
+    name: ["Alpha"],
+    price: 12.5,
+  };
+  const context: NotionContext<Row> = {
+    pages: new Map([["Alpha", row]]),
+    skippedPages: new Map([["Alpha", row]]),
+    updatingPages: new Map([["Alpha", row]]),
+  };
+  const configs: NotionDatabaseConfig<Row>[] = [
+    { column: "Price", field: "price", write: setNumber },
+  ];
+
+  const promise = setPageDatas(client, context, configs);
+
+  await expect(promise).rejects.toThrow("Updating and skipped keys overlap: Alpha");
 });
