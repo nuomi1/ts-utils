@@ -5,6 +5,9 @@
     "target": "ESNext",
     "module": "Preserve",
     "moduleDetection": "force",
+    "paths": {
+      "@/*": ["./*"]
+    },
     "jsx": "react-jsx",
     "allowJs": true,
     "types": ["bun"],

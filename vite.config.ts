@@ -43,6 +43,11 @@ export default defineConfig({
     sourcemap: true,
     unbundle: true,
   },
+  resolve: {
+    alias: {
+      "@": import.meta.dirname,
+    },
+  },
   staged: {
     "*": "vp check --fix",
   },
