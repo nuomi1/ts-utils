@@ -82,7 +82,6 @@ const main = defineCommand({
   args: z.object({
     job: JobSchema.meta({
       description: "Download job, mapped to hithink-finance --asset-type",
-      type: "positional",
     }),
   }),
   meta: {
