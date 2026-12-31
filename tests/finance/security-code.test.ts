@@ -14,11 +14,6 @@ type CodeSegment = {
   start: number;
 };
 
-type ExchangeSegments = {
-  name: string;
-  segments: CodeSegment[];
-};
-
 type DownloadedAsset = {
   assetType: AssetType;
   segments: CodeSegment[];
@@ -136,28 +131,18 @@ const DOWNLOADED_ASSETS: DownloadedAsset[] = [
   { assetType: "fund-reits", segments: REITS_SEGMENTS },
 ];
 
-const BOND_EXCHANGES: ExchangeSegments[] = [
-  {
-    name: "SSE",
-    segments: [
-      { end: 110999, instrumentType: "债", market: "SH", start: 110000 },
-      { end: 111499, instrumentType: "债", market: "SH", start: 111000 },
-      { end: 113999, instrumentType: "债", market: "SH", start: 113000 },
-      { end: 118699, instrumentType: "债", market: "SH", start: 118000 },
-    ],
-  },
-  {
-    name: "SZSE",
-    segments: [
-      { end: 123999, instrumentType: "债", market: "SZ", start: 123000 },
-      { end: 127999, instrumentType: "债", market: "SZ", start: 127000 },
-      { end: 128999, instrumentType: "债", market: "SZ", start: 128000 },
-    ],
-  },
-  {
-    name: "BSE",
-    segments: [{ end: 810999, instrumentType: "债", market: "BJ", start: 810000 }],
-  },
+const BOND_SEGMENTS: CodeSegment[] = [
+  // SSE - Convertible bonds (110, 111, 113, 118)
+  { end: 110999, instrumentType: "债", market: "SH", start: 110000 },
+  { end: 111499, instrumentType: "债", market: "SH", start: 111000 },
+  { end: 113999, instrumentType: "债", market: "SH", start: 113000 },
+  { end: 118699, instrumentType: "债", market: "SH", start: 118000 },
+  // SZSE - Convertible bonds (123, 127, 128)
+  { end: 123999, instrumentType: "债", market: "SZ", start: 123000 },
+  { end: 127999, instrumentType: "债", market: "SZ", start: 127000 },
+  { end: 128999, instrumentType: "债", market: "SZ", start: 128000 },
+  // BSE - Convertible bonds (810)
+  { end: 810999, instrumentType: "债", market: "BJ", start: 810000 },
 ];
 
 async function loadSymbols(assetType: AssetType): Promise<Symbol[]> {
@@ -166,14 +151,12 @@ async function loadSymbols(assetType: AssetType): Promise<Symbol[]> {
   return groups.flat();
 }
 
-for (const exchange of BOND_EXCHANGES) {
-  test(`inferInstrumentType recognizes every bond code in the ${exchange.name} segments`, () => {
-    for (const segment of exchange.segments) {
-      for (let code = segment.start; code <= segment.end; code += 1) {
-        const securityCode = String(code).padStart(6, "0");
+for (const segment of BOND_SEGMENTS) {
+  test(`inferInstrumentType recognizes every bond code in the ${segment.market} ${segment.start}-${segment.end} segment`, () => {
+    for (let code = segment.start; code <= segment.end; code += 1) {
+      const securityCode = String(code).padStart(6, "0");
 
-        expect(inferInstrumentType(securityCode)).toBe(segment.instrumentType);
-      }
+      expect(inferInstrumentType(securityCode)).toBe(segment.instrumentType);
     }
   });
 }
@@ -199,14 +182,12 @@ for (const { assetType, segments } of DOWNLOADED_ASSETS) {
   });
 }
 
-for (const exchange of BOND_EXCHANGES) {
-  test(`inferMarket recognizes every bond code in the ${exchange.name} segments`, () => {
-    for (const segment of exchange.segments) {
-      for (let code = segment.start; code <= segment.end; code += 1) {
-        const securityCode = String(code).padStart(6, "0");
+for (const segment of BOND_SEGMENTS) {
+  test(`inferMarket recognizes every bond code in the ${segment.market} ${segment.start}-${segment.end} segment`, () => {
+    for (let code = segment.start; code <= segment.end; code += 1) {
+      const securityCode = String(code).padStart(6, "0");
 
-        expect(inferMarket(securityCode)).toBe(segment.market);
-      }
+      expect(inferMarket(securityCode)).toBe(segment.market);
     }
   });
 }
