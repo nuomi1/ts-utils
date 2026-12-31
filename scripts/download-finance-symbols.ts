@@ -14,7 +14,7 @@ const MAX_BUFFER = 10 * 1024 * 1024;
 
 const execFileAsync = promisify(execFile);
 
-const JobSchema = z.enum(["a-share"]);
+const JobSchema = z.enum(["a-share", "fund-reits"]);
 
 const SymbolSchema = z.object({
   asset_type: JobSchema,
