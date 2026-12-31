@@ -19,20 +19,24 @@ const JobSchema = z.enum(["a-share"]);
 const SymbolSchema = z.object({
   asset_type: JobSchema,
   currency: z.string(),
-  end_date: z.string().nullable(),
+  end_date: z.iso.date().nullable(),
   exchange: z.enum(["SH", "SZ", "BJ"]),
-  last_delivery_date: z.string().nullable(),
-  last_trade_date: z.string().nullable(),
-  list_date: z.string().nullable(),
+  last_delivery_date: z.iso.date().nullable(),
+  last_trade_date: z.iso.date().nullable(),
+  list_date: z.iso.date().nullable(),
   name: z.string(),
   thscode: z.string(),
   ticker: z.string(),
 });
 
+const SortedSymbolsSchema = z
+  .array(SymbolSchema)
+  .transform((symbols) => symbols.toSorted((a, b) => a.thscode.localeCompare(b.thscode)));
+
 const SymbolListResponseSchema = z.object({
   command: z.literal("symbol.list"),
   data: z.object({
-    item: z.array(SymbolSchema),
+    item: SortedSymbolsSchema,
     timestamp: z.number(),
   }),
   meta: z.object({
@@ -62,20 +66,7 @@ async function downloadSymbolList(job: Job): Promise<SymbolListResponse> {
 }
 
 async function writeSymbolFiles(job: Job, symbols: Symbol[]): Promise<void> {
-  const sortedSymbols = symbols.toSorted((a, b) => a.thscode.localeCompare(b.thscode));
-  const groups = new Map<string, Symbol[]>();
-
-  for (const symbol of sortedSymbols) {
-    const prefix = symbol.ticker.slice(0, 3);
-    const group = groups.get(prefix);
-
-    if (group === undefined) {
-      groups.set(prefix, [symbol]);
-    } else {
-      group.push(symbol);
-    }
-  }
-
+  const groups = Map.groupBy(symbols, (symbol) => symbol.ticker.slice(0, 3));
   const outputDir = resolve("data", "jsons", "finance", "symbol", job);
   await mkdir(outputDir, { recursive: true });
 
