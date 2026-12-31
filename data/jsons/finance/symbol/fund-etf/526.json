@@ -1,0 +1,110 @@
+[
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通信息技术ETF华夏",
+    "thscode": "526000.SH",
+    "ticker": "526000"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通医疗ETF汇添富",
+    "thscode": "526010.SH",
+    "ticker": "526010"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通汽车ETF华泰柏瑞",
+    "thscode": "526020.SH",
+    "ticker": "526020"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通信息技术ETF汇添富",
+    "thscode": "526030.SH",
+    "ticker": "526030"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通信息技术ETF招商",
+    "thscode": "526050.SH",
+    "ticker": "526050"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通信息技术ETF华泰柏瑞",
+    "thscode": "526060.SH",
+    "ticker": "526060"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "恒指港股通ETF博时",
+    "thscode": "526070.SH",
+    "ticker": "526070"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "恒生生物科技ETF东财",
+    "thscode": "526080.SH",
+    "ticker": "526080"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "港股通金融ETF富国",
+    "thscode": "526090.SH",
+    "ticker": "526090"
+  }
+]

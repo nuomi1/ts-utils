@@ -1,0 +1,98 @@
+[
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "金ETF广发",
+    "thscode": "518600.SH",
+    "ticker": "518600"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "黄金ETF工银",
+    "thscode": "518660.SH",
+    "ticker": "518660"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "金ETF富国",
+    "thscode": "518680.SH",
+    "ticker": "518680"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "黄金ETF国泰",
+    "thscode": "518800.SH",
+    "ticker": "518800"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "黄金ETF华夏",
+    "thscode": "518850.SH",
+    "ticker": "518850"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "上海金ETF建信",
+    "thscode": "518860.SH",
+    "ticker": "518860"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "黄金ETF华安",
+    "thscode": "518880.SH",
+    "ticker": "518880"
+  },
+  {
+    "asset_type": "fund-etf",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "上海金ETF中银",
+    "thscode": "518890.SH",
+    "ticker": "518890"
+  }
+]
