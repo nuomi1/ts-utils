@@ -1,0 +1,62 @@
+[
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "东方红睿丰LOF",
+    "thscode": "169101.SZ",
+    "ticker": "169101"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "东方红睿满LOF",
+    "thscode": "169104.SZ",
+    "ticker": "169104"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "东方红睿华LOF",
+    "thscode": "169105.SZ",
+    "ticker": "169105"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "东方红创优定开",
+    "thscode": "169106.SZ",
+    "ticker": "169106"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "浙商鼎盈LOF",
+    "thscode": "169201.SZ",
+    "ticker": "169201"
+  }
+]

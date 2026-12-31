@@ -1,0 +1,122 @@
+[
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "九泰锐智LOF",
+    "thscode": "168101.SZ",
+    "ticker": "168101"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "九泰锐富LOF",
+    "thscode": "168102.SZ",
+    "ticker": "168102"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "九泰锐益LOF",
+    "thscode": "168103.SZ",
+    "ticker": "168103"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "九泰锐丰LOF",
+    "thscode": "168104.SZ",
+    "ticker": "168104"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "九泰泰富LOF",
+    "thscode": "168105.SZ",
+    "ticker": "168105"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "钢铁LOF",
+    "thscode": "168203.SZ",
+    "ticker": "168203"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "煤炭LOF",
+    "thscode": "168204.SZ",
+    "ticker": "168204"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "东海祥龙LOF",
+    "thscode": "168301.SZ",
+    "ticker": "168301"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "红土创新精选LOF",
+    "thscode": "168401.SZ",
+    "ticker": "168401"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "金融科技LOF",
+    "thscode": "168701.SZ",
+    "ticker": "168701"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "500增强LOF",
+    "thscode": "502000.SH",
+    "ticker": "502000"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "军工LOF",
+    "thscode": "502003.SH",
+    "ticker": "502003"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "国企改革LOF",
+    "thscode": "502006.SH",
+    "ticker": "502006"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "证券LOF",
+    "thscode": "502010.SH",
+    "ticker": "502010"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "一带一路LOF",
+    "thscode": "502013.SH",
+    "ticker": "502013"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "钢铁LOF",
+    "thscode": "502023.SH",
+    "ticker": "502023"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "上证50LOF",
+    "thscode": "502048.SH",
+    "ticker": "502048"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "券商LOF",
+    "thscode": "502053.SH",
+    "ticker": "502053"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "医疗基金LOF",
+    "thscode": "502056.SH",
+    "ticker": "502056"
+  }
+]

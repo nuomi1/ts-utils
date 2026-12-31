@@ -1,0 +1,86 @@
+[
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "科创板基金",
+    "thscode": "506000.SH",
+    "ticker": "506000"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "万家科创板",
+    "thscode": "506001.SH",
+    "ticker": "506001"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "易方达科创板",
+    "thscode": "506002.SH",
+    "ticker": "506002"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "富国科创板",
+    "thscode": "506003.SH",
+    "ticker": "506003"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "科创板博时",
+    "thscode": "506005.SH",
+    "ticker": "506005"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "汇添富科创板",
+    "thscode": "506006.SH",
+    "ticker": "506006"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SH",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "科创板长城",
+    "thscode": "506008.SH",
+    "ticker": "506008"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "鼎泰LOF",
+    "thscode": "167001.SZ",
+    "ticker": "167001"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "鼎越LOF",
+    "thscode": "167002.SZ",
+    "ticker": "167002"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "鼎弘LOF",
+    "thscode": "167003.SZ",
+    "ticker": "167003"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "保险主题LOF",
+    "thscode": "167301.SZ",
+    "ticker": "167301"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "大湾区LOF",
+    "thscode": "167302.SZ",
+    "ticker": "167302"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "安信宝利债券LOF",
+    "thscode": "167501.SZ",
+    "ticker": "167501"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "安信深圳科技LOF",
+    "thscode": "167506.SZ",
+    "ticker": "167506"
+  },
+  {
+    "asset_type": "fund-lof",
+    "currency": "CNY",
+    "end_date": null,
+    "exchange": "SZ",
+    "last_delivery_date": null,
+    "last_trade_date": null,
+    "list_date": null,
+    "name": "安信价值发现定开",
+    "thscode": "167508.SZ",
+    "ticker": "167508"
+  }
+]
