@@ -24,7 +24,7 @@ type DownloadedAsset = {
   segments: CodeSegment[];
 };
 
-const AssetTypeSchema = z.enum(["a-share", "fund-reits"]);
+const AssetTypeSchema = z.enum(["a-share", "fund-etf", "fund-lof", "fund-reits"]);
 
 const SYMBOL_DIR = join(import.meta.dirname, "../../data/jsons/finance/symbol");
 
@@ -40,8 +40,8 @@ const SymbolFileSchema = z.array(SymbolSchema);
 type AssetType = z.infer<typeof AssetTypeSchema>;
 type Symbol = z.infer<typeof SymbolSchema>;
 
-// Code segments from the SSE, SZSE, and BSE documents referenced in security-code.ts. Stock and
-// REITs segments are verified with downloaded symbols; bond segments remain exhaustive.
+// Code segments from the SSE, SZSE, and BSE documents referenced in security-code.ts. Stock,
+// fund, and REITs segments are verified with downloaded symbols; bond segments remain exhaustive.
 const STOCK_SEGMENTS: CodeSegment[] = [
   // SSE - Main board (600, 601, 603, 605)
   { end: 600999, instrumentType: "上", market: "SH", start: 600000 },
@@ -72,6 +72,54 @@ const STOCK_SEGMENTS: CodeSegment[] = [
   { end: 929999, instrumentType: "北", market: "BJ", start: 920000 },
 ];
 
+const ETF_SEGMENTS: CodeSegment[] = [
+  // SSE - ETFs (510, 511, 512, 513, 515, 516, 517, 518, 520, 526, 530, 551, 560, 561, 562, 563, 565, 566, 567, 581, 587, 588, 589)
+  { end: 510999, instrumentType: "ETF", market: "SH", start: 510000 },
+  { end: 511999, instrumentType: "ETF", market: "SH", start: 511000 },
+  { end: 512999, instrumentType: "ETF", market: "SH", start: 512000 },
+  { end: 513999, instrumentType: "ETF", market: "SH", start: 513000 },
+  { end: 515999, instrumentType: "ETF", market: "SH", start: 515000 },
+  { end: 516999, instrumentType: "ETF", market: "SH", start: 516000 },
+  { end: 517999, instrumentType: "ETF", market: "SH", start: 517000 },
+  { end: 518999, instrumentType: "ETF", market: "SH", start: 518000 },
+  { end: 520999, instrumentType: "ETF", market: "SH", start: 520500 },
+  { end: 526999, instrumentType: "ETF", market: "SH", start: 526000 },
+  { end: 530999, instrumentType: "ETF", market: "SH", start: 530000 },
+  { end: 551999, instrumentType: "ETF", market: "SH", start: 551000 },
+  { end: 560999, instrumentType: "ETF", market: "SH", start: 560000 },
+  { end: 561999, instrumentType: "ETF", market: "SH", start: 561000 },
+  { end: 562999, instrumentType: "ETF", market: "SH", start: 562000 },
+  { end: 563999, instrumentType: "ETF", market: "SH", start: 563000 },
+  { end: 565999, instrumentType: "ETF", market: "SH", start: 565000 },
+  { end: 566999, instrumentType: "ETF", market: "SH", start: 566000 },
+  { end: 567999, instrumentType: "ETF", market: "SH", start: 567000 },
+  { end: 581999, instrumentType: "ETF", market: "SH", start: 581000 },
+  { end: 587999, instrumentType: "ETF", market: "SH", start: 587000 },
+  { end: 588999, instrumentType: "ETF", market: "SH", start: 588000 },
+  { end: 589999, instrumentType: "ETF", market: "SH", start: 589000 },
+  // SZSE - ETFs (158, 159)
+  { end: 158999, instrumentType: "ETF", market: "SZ", start: 158000 },
+  { end: 159999, instrumentType: "ETF", market: "SZ", start: 159000 },
+];
+
+const LOF_SEGMENTS: CodeSegment[] = [
+  // SSE - LOFs (501, 502, 506)
+  { end: 501999, instrumentType: "LOF", market: "SH", start: 501000 },
+  { end: 502999, instrumentType: "LOF", market: "SH", start: 502000 },
+  { end: 506099, instrumentType: "LOF", market: "SH", start: 506000 },
+  // SZSE - LOFs (160-169)
+  { end: 160999, instrumentType: "LOF", market: "SZ", start: 160000 },
+  { end: 161999, instrumentType: "LOF", market: "SZ", start: 161000 },
+  { end: 162999, instrumentType: "LOF", market: "SZ", start: 162000 },
+  { end: 163999, instrumentType: "LOF", market: "SZ", start: 163000 },
+  { end: 164999, instrumentType: "LOF", market: "SZ", start: 164000 },
+  { end: 165999, instrumentType: "LOF", market: "SZ", start: 165000 },
+  { end: 166999, instrumentType: "LOF", market: "SZ", start: 166000 },
+  { end: 167999, instrumentType: "LOF", market: "SZ", start: 167000 },
+  { end: 168999, instrumentType: "LOF", market: "SZ", start: 168000 },
+  { end: 169999, instrumentType: "LOF", market: "SZ", start: 169000 },
+];
+
 const REITS_SEGMENTS: CodeSegment[] = [
   // SSE - REITs (508)
   { end: 508099, instrumentType: "REITs", market: "SH", start: 508000 },
@@ -83,6 +131,8 @@ const REITS_SEGMENTS: CodeSegment[] = [
 
 const DOWNLOADED_ASSETS: DownloadedAsset[] = [
   { assetType: "a-share", segments: STOCK_SEGMENTS },
+  { assetType: "fund-etf", segments: ETF_SEGMENTS },
+  { assetType: "fund-lof", segments: LOF_SEGMENTS },
   { assetType: "fund-reits", segments: REITS_SEGMENTS },
 ];
 
