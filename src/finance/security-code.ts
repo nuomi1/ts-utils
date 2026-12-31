@@ -1,8 +1,8 @@
 /** Exchange market identifier: SH (Shanghai), SZ (Shenzhen), BJ (Beijing). */
 export type Market = "SH" | "SZ" | "BJ";
 
-/** Instrument type identifier: 上, 科, 深, 创, 北, 债, REITs. */
-export type InstrumentType = "上" | "科" | "深" | "创" | "北" | "债" | "REITs";
+/** Instrument type identifier: 上, 科, 深, 创, 北, 债, ETF, LOF, REITs. */
+export type InstrumentType = "上" | "科" | "深" | "创" | "北" | "债" | "ETF" | "LOF" | "REITs";
 
 /** Code prefix rule mapping a security code prefix to its market and instrument type. */
 interface CodePrefixRule {
@@ -51,6 +51,34 @@ const CODE_PREFIX_RULES: CodePrefixRule[] = [
   { instrumentType: "债", market: "SH", prefix: "111" },
   { instrumentType: "债", market: "SH", prefix: "113" },
   { instrumentType: "债", market: "SH", prefix: "118" },
+  // SSE - ETFs (510, 511, 512, 513, 515, 516, 517, 518, 520, 526, 530, 551, 560, 561, 562, 563, 565, 566, 567, 581, 587, 588, 589)
+  { instrumentType: "ETF", market: "SH", prefix: "510" },
+  { instrumentType: "ETF", market: "SH", prefix: "511" },
+  { instrumentType: "ETF", market: "SH", prefix: "512" },
+  { instrumentType: "ETF", market: "SH", prefix: "513" },
+  { instrumentType: "ETF", market: "SH", prefix: "515" },
+  { instrumentType: "ETF", market: "SH", prefix: "516" },
+  { instrumentType: "ETF", market: "SH", prefix: "517" },
+  { instrumentType: "ETF", market: "SH", prefix: "518" },
+  { instrumentType: "ETF", market: "SH", prefix: "520" },
+  { instrumentType: "ETF", market: "SH", prefix: "526" },
+  { instrumentType: "ETF", market: "SH", prefix: "530" },
+  { instrumentType: "ETF", market: "SH", prefix: "551" },
+  { instrumentType: "ETF", market: "SH", prefix: "560" },
+  { instrumentType: "ETF", market: "SH", prefix: "561" },
+  { instrumentType: "ETF", market: "SH", prefix: "562" },
+  { instrumentType: "ETF", market: "SH", prefix: "563" },
+  { instrumentType: "ETF", market: "SH", prefix: "565" },
+  { instrumentType: "ETF", market: "SH", prefix: "566" },
+  { instrumentType: "ETF", market: "SH", prefix: "567" },
+  { instrumentType: "ETF", market: "SH", prefix: "581" },
+  { instrumentType: "ETF", market: "SH", prefix: "587" },
+  { instrumentType: "ETF", market: "SH", prefix: "588" },
+  { instrumentType: "ETF", market: "SH", prefix: "589" },
+  // SSE - LOFs (501, 502, 506)
+  { instrumentType: "LOF", market: "SH", prefix: "501" },
+  { instrumentType: "LOF", market: "SH", prefix: "502" },
+  { instrumentType: "LOF", market: "SH", prefix: "506" },
   // SSE - REITs (508)
   { instrumentType: "REITs", market: "SH", prefix: "508" },
   // SZSE - Main board (000, 001, 002, 003, 004)
@@ -74,6 +102,20 @@ const CODE_PREFIX_RULES: CodePrefixRule[] = [
   { instrumentType: "债", market: "SZ", prefix: "123" },
   { instrumentType: "债", market: "SZ", prefix: "127" },
   { instrumentType: "债", market: "SZ", prefix: "128" },
+  // SZSE - ETFs (158, 159)
+  { instrumentType: "ETF", market: "SZ", prefix: "158" },
+  { instrumentType: "ETF", market: "SZ", prefix: "159" },
+  // SZSE - LOFs (160-169)
+  { instrumentType: "LOF", market: "SZ", prefix: "160" },
+  { instrumentType: "LOF", market: "SZ", prefix: "161" },
+  { instrumentType: "LOF", market: "SZ", prefix: "162" },
+  { instrumentType: "LOF", market: "SZ", prefix: "163" },
+  { instrumentType: "LOF", market: "SZ", prefix: "164" },
+  { instrumentType: "LOF", market: "SZ", prefix: "165" },
+  { instrumentType: "LOF", market: "SZ", prefix: "166" },
+  { instrumentType: "LOF", market: "SZ", prefix: "167" },
+  { instrumentType: "LOF", market: "SZ", prefix: "168" },
+  { instrumentType: "LOF", market: "SZ", prefix: "169" },
   // SZSE - REITs (180, 181)
   { instrumentType: "REITs", market: "SZ", prefix: "180" },
   { instrumentType: "REITs", market: "SZ", prefix: "181" },
@@ -103,7 +145,7 @@ function findCodePrefixRule(code: string): CodePrefixRule {
  * Infer the instrument type from a security code.
  *
  * @param code - Security code.
- * @returns Instrument type identifier: 上, 科, 深, 创, 北, 债, REITs.
+ * @returns Instrument type identifier: 上, 科, 深, 创, 北, 债, ETF, LOF, REITs.
  * @throws Error when the security code is not 6 digits or is unrecognized.
  */
 export function inferInstrumentType(code: string): InstrumentType {
