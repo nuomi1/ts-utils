@@ -70,8 +70,7 @@ async function writeSymbolFiles(job: Job, symbols: Symbol[]): Promise<void> {
   const outputDir = resolve("data", "jsons", "finance", "symbol", job);
   await mkdir(outputDir, { recursive: true });
 
-  const entries = [...groups.entries()].toSorted(([a], [b]) => a.localeCompare(b));
-  const writes = entries.map(async ([prefix, group]) => {
+  const writes = [...groups].map(async ([prefix, group]) => {
     const filePath = resolve(outputDir, `${prefix}.json`);
     await writeFile(filePath, stringify(group));
   });
