@@ -19,21 +19,29 @@ type ExchangeSegments = {
   segments: CodeSegment[];
 };
 
-const SYMBOL_DIR = join(import.meta.dirname, "../../data/jsons/finance/symbol/a-share");
+type DownloadedAsset = {
+  assetType: AssetType;
+  segments: CodeSegment[];
+};
 
-const StockSymbolSchema = z.object({
-  asset_type: z.literal("a-share"),
+const AssetTypeSchema = z.enum(["a-share", "fund-reits"]);
+
+const SYMBOL_DIR = join(import.meta.dirname, "../../data/jsons/finance/symbol");
+
+const SymbolSchema = z.object({
+  asset_type: AssetTypeSchema,
   exchange: z.enum(["SH", "SZ", "BJ"]),
   thscode: z.string(),
   ticker: z.string().regex(/^\d{6}$/),
 });
 
-const StockSymbolFileSchema = z.array(StockSymbolSchema);
+const SymbolFileSchema = z.array(SymbolSchema);
 
-type StockSymbol = z.infer<typeof StockSymbolSchema>;
+type AssetType = z.infer<typeof AssetTypeSchema>;
+type Symbol = z.infer<typeof SymbolSchema>;
 
-// Code segments from the SSE, SZSE, and BSE documents referenced in security-code.ts. Stock
-// segments are verified with downloaded A-share symbols; non-stock segments remain exhaustive.
+// Code segments from the SSE, SZSE, and BSE documents referenced in security-code.ts. Stock and
+// REITs segments are verified with downloaded symbols; bond segments remain exhaustive.
 const STOCK_SEGMENTS: CodeSegment[] = [
   // SSE - Main board (600, 601, 603, 605)
   { end: 600999, instrumentType: "上", market: "SH", start: 600000 },
@@ -64,7 +72,21 @@ const STOCK_SEGMENTS: CodeSegment[] = [
   { end: 929999, instrumentType: "北", market: "BJ", start: 920000 },
 ];
 
-const OTHER_EXCHANGES: ExchangeSegments[] = [
+const REITS_SEGMENTS: CodeSegment[] = [
+  // SSE - REITs (508)
+  { end: 508099, instrumentType: "REITs", market: "SH", start: 508000 },
+  { end: 508799, instrumentType: "REITs", market: "SH", start: 508600 },
+  // SZSE - REITs (180, 181)
+  { end: 180999, instrumentType: "REITs", market: "SZ", start: 180000 },
+  { end: 181999, instrumentType: "REITs", market: "SZ", start: 181000 },
+];
+
+const DOWNLOADED_ASSETS: DownloadedAsset[] = [
+  { assetType: "a-share", segments: STOCK_SEGMENTS },
+  { assetType: "fund-reits", segments: REITS_SEGMENTS },
+];
+
+const BOND_EXCHANGES: ExchangeSegments[] = [
   {
     name: "SSE",
     segments: [
@@ -72,8 +94,6 @@ const OTHER_EXCHANGES: ExchangeSegments[] = [
       { end: 111499, instrumentType: "债", market: "SH", start: 111000 },
       { end: 113999, instrumentType: "债", market: "SH", start: 113000 },
       { end: 118699, instrumentType: "债", market: "SH", start: 118000 },
-      { end: 508099, instrumentType: "REITs", market: "SH", start: 508000 },
-      { end: 508799, instrumentType: "REITs", market: "SH", start: 508600 },
     ],
   },
   {
@@ -82,8 +102,6 @@ const OTHER_EXCHANGES: ExchangeSegments[] = [
       { end: 123999, instrumentType: "债", market: "SZ", start: 123000 },
       { end: 127999, instrumentType: "债", market: "SZ", start: 127000 },
       { end: 128999, instrumentType: "债", market: "SZ", start: 128000 },
-      { end: 180999, instrumentType: "REITs", market: "SZ", start: 180000 },
-      { end: 181999, instrumentType: "REITs", market: "SZ", start: 181000 },
     ],
   },
   {
@@ -92,31 +110,14 @@ const OTHER_EXCHANGES: ExchangeSegments[] = [
   },
 ];
 
-async function loadStockSymbols(): Promise<StockSymbol[]> {
-  const groups = await loadValidatedJSON(SYMBOL_DIR, StockSymbolFileSchema);
+async function loadSymbols(assetType: AssetType): Promise<Symbol[]> {
+  const groups = await loadValidatedJSON(join(SYMBOL_DIR, assetType), SymbolFileSchema);
 
   return groups.flat();
 }
 
-test("inferInstrumentType recognizes every downloaded A-share symbol", async () => {
-  const symbols = await loadStockSymbols();
-
-  expect(symbols.length).toBeGreaterThan(0);
-
-  for (const symbol of symbols) {
-    const code = Number(symbol.ticker);
-    const segment = STOCK_SEGMENTS.find((s) => code >= s.start && code <= s.end);
-
-    if (segment === undefined) {
-      throw new Error(`No stock segment for ${symbol.ticker}`);
-    }
-
-    expect(inferInstrumentType(symbol.ticker)).toBe(segment.instrumentType);
-  }
-});
-
-for (const exchange of OTHER_EXCHANGES) {
-  test(`inferInstrumentType recognizes every non-stock code in the ${exchange.name} segments`, () => {
+for (const exchange of BOND_EXCHANGES) {
+  test(`inferInstrumentType recognizes every bond code in the ${exchange.name} segments`, () => {
     for (const segment of exchange.segments) {
       for (let code = segment.start; code <= segment.end; code += 1) {
         const securityCode = String(code).padStart(6, "0");
@@ -127,24 +128,47 @@ for (const exchange of OTHER_EXCHANGES) {
   });
 }
 
-test("inferMarket recognizes every downloaded A-share symbol", async () => {
-  const symbols = await loadStockSymbols();
+for (const { assetType, segments } of DOWNLOADED_ASSETS) {
+  test(`inferInstrumentType recognizes every downloaded ${assetType} symbol`, async () => {
+    const symbols = await loadSymbols(assetType);
 
-  expect(symbols.length).toBeGreaterThan(0);
+    expect(symbols.length).toBeGreaterThan(0);
 
-  for (const symbol of symbols) {
-    expect(inferMarket(symbol.ticker)).toBe(symbol.exchange);
-  }
-});
+    for (const symbol of symbols) {
+      expect(symbol.asset_type).toBe(assetType);
 
-for (const exchange of OTHER_EXCHANGES) {
-  test(`inferMarket recognizes every non-stock code in the ${exchange.name} segments`, () => {
+      const code = Number(symbol.ticker);
+      const segment = segments.find((s) => code >= s.start && code <= s.end);
+
+      if (segment === undefined) {
+        throw new Error(`No segment for ${symbol.ticker}`);
+      }
+
+      expect(inferInstrumentType(symbol.ticker)).toBe(segment.instrumentType);
+    }
+  });
+}
+
+for (const exchange of BOND_EXCHANGES) {
+  test(`inferMarket recognizes every bond code in the ${exchange.name} segments`, () => {
     for (const segment of exchange.segments) {
       for (let code = segment.start; code <= segment.end; code += 1) {
         const securityCode = String(code).padStart(6, "0");
 
         expect(inferMarket(securityCode)).toBe(segment.market);
       }
+    }
+  });
+}
+
+for (const { assetType } of DOWNLOADED_ASSETS) {
+  test(`inferMarket recognizes every downloaded ${assetType} symbol`, async () => {
+    const symbols = await loadSymbols(assetType);
+
+    expect(symbols.length).toBeGreaterThan(0);
+
+    for (const symbol of symbols) {
+      expect(inferMarket(symbol.ticker)).toBe(symbol.exchange);
     }
   });
 }
